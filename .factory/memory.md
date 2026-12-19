@@ -18,3 +18,10 @@ Agrega entradas cortas y fechadas; no borres las de otros salvo que ya no sean c
   `<link rel="stylesheet" href="./styles.css">`. Suite de tests propia sin dependencias:
   `./init.sh` → `node --test tests/` (archivo `tests/index.test.mjs`). Node 26 y Python 3.11
   disponibles en la máquina; Git Bash en `C:\Program Files\Git\bin\bash.exe`.
+- 2026-12-18 — F2 implementada (#4): `styles.css` con `box-sizing: border-box` universal,
+  tarjeta `<main>` centrada (`max-width: 44rem`, `margin: 0 auto`), tipografía del sistema,
+  `font-size` base `clamp(1rem … 1.125rem)`, `clamp()` para padding/tamaños y `overflow-wrap:
+  break-word`; modo oscuro vía `prefers-color-scheme`. Sin `@import`, `@font-face` ni URLs.
+  Tests nuevos en `tests/styles.test.mjs` (6 pruebas estáticas). Verificado con Chrome headless
+  (CDP) a 375x812 y 1280x800: `scrollWidth == innerWidth` (375/375 y 1280/1280), sin recursos
+  externos y fuente base 16.1px / 18px. El script de verificación fue temporal y se borró.

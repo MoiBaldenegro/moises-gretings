@@ -26,7 +26,7 @@
       "description": "Crear styles.css con diseño responsive básico, legible en móvil (~375 px) y escritorio (~1280 px), sin recursos externos.",
       "type": "feature",
       "priority": "p0",
-      "status": "pending",
+      "status": "done",
       "depends_on": ["F1"],
       "acceptance_criteria": [
         "Existe styles.css en la raíz y index.html lo enlaza.",

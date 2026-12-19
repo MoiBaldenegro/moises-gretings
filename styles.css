@@ -1,0 +1,73 @@
+/* Estilos de moises-gretings. Sin fuentes, imágenes ni recursos externos. */
+
+:root {
+  color-scheme: light dark;
+  --fondo: #eef2f9;
+  --superficie: #ffffff;
+  --texto: #16202f;
+  --texto-suave: #47536b;
+  --borde: #d8e0ee;
+  --sombra: rgb(15 23 42 / 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #0d1524;
+    --superficie: #16213a;
+    --texto: #f1f5fb;
+    --texto-suave: #c3cddf;
+    --borde: #2b3a57;
+    --sombra: rgb(0 0 0 / 0.4);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: clamp(1rem, 4vw, 3rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+main {
+  width: 100%;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  background-color: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 1rem;
+  box-shadow: 0 1rem 2.5rem var(--sombra);
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.75rem, 1.2rem + 2.5vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--texto-suave);
+}
