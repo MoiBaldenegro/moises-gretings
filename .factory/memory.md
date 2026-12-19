@@ -49,3 +49,12 @@ Agrega entradas cortas y fechadas; no borres las de otros salvo que ya no sean c
   documenta `./init.sh` ≡ `node --test tests/`, Node 20+ y que no hace falta `npm install`.
   Se añadió una 6.ª prueba a `tests/readme.test.mjs` que la valida. Suite total: 23 en verde.
   `feature_list.json` marca F5 como `done`. Quedan F6 (verificar URL pública) y F7 (tests en CI).
+- 2026-12-18 — F6 verificada (#9): el despliegue público funciona. `GET` a
+  `https://moibaldenegro.github.io/moises-gretings/` → HTTP 200; el HTML contiene "Moises" y
+  `styles.css`. Chrome headless (CDP) a 375x812 y 1280x800: `scrollWidth == innerWidth`
+  (375/375 y 1280/1280), sin scroll horizontal ni recursos externos. Script temporal en
+  Node que cierra el navegador en `finally`; se borró y no quedaron procesos vivos.
+  `feature_list.json` marca F6 como `done`. Solo queda F7 (tests en CI, p2) del backlog.
+- 2026-12-18 — Nota técnica: Chrome headless en Windows puede dejar procesos "zombie" visibles
+  en WMI tras `Browser.close`; verificar con `Get-Process chrome` (no solo `Get-CimInstance`)
+  y matar el árbol con `taskkill /F /T /PID` antes de cerrar la corrida.

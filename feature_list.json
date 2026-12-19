@@ -103,7 +103,7 @@
       "description": "Comprobar que https://moibaldenegro.github.io/moises-gretings/ responde HTTP 200, muestra 'Moises' y es responsive a 375x812 y 1280x800; dejar constancia en el handoff. Si Pages no está configurado, terminar needs-human indicando Source: GitHub Actions.",
       "type": "chore",
       "priority": "p1",
-      "status": "pending",
+      "status": "done",
       "depends_on": ["F3"],
       "acceptance_criteria": [
         "GET a https://moibaldenegro.github.io/moises-gretings/ devuelve HTTP 200.",
