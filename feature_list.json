@@ -46,7 +46,7 @@
       "description": "Crear .github/workflows/pages.yml que publique la raíz del repo en GitHub Pages al hacer push a main, con permisos, concurrency y acciones oficiales.",
       "type": "feature",
       "priority": "p0",
-      "status": "pending",
+      "status": "done",
       "depends_on": ["F1", "F2"],
       "acceptance_criteria": [
         "Existe .github/workflows/pages.yml y es YAML válido.",

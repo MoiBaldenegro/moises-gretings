@@ -25,3 +25,11 @@ Agrega entradas cortas y fechadas; no borres las de otros salvo que ya no sean c
   Tests nuevos en `tests/styles.test.mjs` (6 pruebas estáticas). Verificado con Chrome headless
   (CDP) a 375x812 y 1280x800: `scrollWidth == innerWidth` (375/375 y 1280/1280), sin recursos
   externos y fuente base 16.1px / 18px. El script de verificación fue temporal y se borró.
+- 2026-12-18 — F3 implementada (#5): `.github/workflows/pages.yml` con `push` a `main` +
+  `workflow_dispatch`, permisos `contents: read` / `pages: write` / `id-token: write`,
+  `concurrency: {group: pages, cancel-in-progress: false}` y job `deploy` en `ubuntu-latest`
+  con `checkout@v4`, `configure-pages@v5`, `upload-pages-artifact@v3` (`path: '.'`) y
+  `deploy-pages@v4` (`id: deployment`) en environment `github-pages` con `url` del step.
+  Tests estáticos en `tests/workflow.test.mjs` (6 pruebas). YAML validado con PyYAML.
+  Suite total: 17 pruebas en verde con `./init.sh`. La verificación real (workflow verde y
+  URL 200) solo ocurre tras el push de la fábrica y con Pages configurado en GitHub Actions.
