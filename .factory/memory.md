@@ -10,3 +10,7 @@ Agrega entradas cortas y fechadas; no borres las de otros salvo que ya no sean c
   a `main`.
 - 2026-12-18 — Es un sitio de *proyecto*: URL base `https://moibaldenegro.github.io/moises-gretings/`.
   Usar rutas relativas para assets para no romper el subdirectorio.
+- 2026-12-18 — Planificación (#2): arquitectura, backlog y `feature_list.json` creados. Features
+  F1 index.html, F2 styles.css, F3 pages.yml, F4 README.md (todas p0, constructor).
+- 2026-12-18 — Requisito humano único fuera del código: activar Settings → Pages → Source:
+  GitHub Actions antes del primer despliegue.

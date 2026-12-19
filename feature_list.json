@@ -1,0 +1,82 @@
+{
+  "features": [
+    {
+      "id": "F1",
+      "title": "Página estática con saludo a Moises",
+      "description": "Crear index.html en la raíz con HTML5 semántico, viewport, título y saludo legible que incluya 'Moises'.",
+      "type": "feature",
+      "priority": "p0",
+      "status": "pending",
+      "depends_on": [],
+      "acceptance_criteria": [
+        "Existe index.html en la raíz del repositorio.",
+        "El HTML declara <!DOCTYPE html>, lang='es', charset UTF-8 y <meta name='viewport' content='width=device-width, initial-scale=1'>.",
+        "El cuerpo muestra un saludo cuyo texto incluye 'Moises' (p. ej. 'Hola, Moises').",
+        "Enlaza styles.css con ruta relativa (no empieza por '/').",
+        "No hay recursos externos obligatorios (CDN, fuentes remotas, scripts remotos)."
+      ],
+      "verification": [
+        "Abrir index.html en el navegador o servir con python -m http.server y ver el saludo.",
+        "Buscar 'Moises' en index.html y comprobar que no existe href/src que empiece por '/'."
+      ]
+    },
+    {
+      "id": "F2",
+      "title": "Estilos responsive sin dependencias",
+      "description": "Crear styles.css con diseño responsive básico, legible en móvil (~375 px) y escritorio (~1280 px), sin recursos externos.",
+      "type": "feature",
+      "priority": "p0",
+      "status": "pending",
+      "depends_on": ["F1"],
+      "acceptance_criteria": [
+        "Existe styles.css en la raíz y index.html lo enlaza.",
+        "No usa @import, url(http...) ni fuentes externas.",
+        "Usa box-sizing: border-box y un contenedor con max-width centrado.",
+        "En viewports de 375 px y 1280 px no hay scroll horizontal ni texto cortado.",
+        "Contraste y tamaño de texto legibles (texto base >= 16 px)."
+      ],
+      "verification": [
+        "Abrir index.html en DevTools a 375x812 y 1280x800 y revisar visualmente.",
+        "En consola del navegador: document.documentElement.scrollWidth <= window.innerWidth."
+      ]
+    },
+    {
+      "id": "F3",
+      "title": "Workflow de GitHub Actions para publicar en Pages",
+      "description": "Crear .github/workflows/pages.yml que publique la raíz del repo en GitHub Pages al hacer push a main, con permisos, concurrency y acciones oficiales.",
+      "type": "feature",
+      "priority": "p0",
+      "status": "pending",
+      "depends_on": ["F1", "F2"],
+      "acceptance_criteria": [
+        "Existe .github/workflows/pages.yml y es YAML válido.",
+        "Se dispara en push a la rama main (opcionalmente workflow_dispatch).",
+        "Declara permisos contents: read, pages: write, id-token: write.",
+        "Declara concurrency con group: 'pages' y cancel-in-progress: false.",
+        "Usa actions/configure-pages, actions/upload-pages-artifact (path '.') y actions/deploy-pages en un environment github-pages."
+      ],
+      "verification": [
+        "Revisar el YAML y comprobar los campos listados.",
+        "Tras push a main: el workflow de Actions termina en verde y https://moibaldenegro.github.io/moises-gretings/ responde HTTP 200."
+      ]
+    },
+    {
+      "id": "F4",
+      "title": "README breve con uso y publicación",
+      "description": "Crear README.md que explique qué es la página, la URL pública, cómo verla en local y cómo se publica.",
+      "type": "feature",
+      "priority": "p0",
+      "status": "pending",
+      "depends_on": ["F3"],
+      "acceptance_criteria": [
+        "Existe README.md en la raíz.",
+        "Explica qué es la página (saludo estático a Moises en GitHub Pages).",
+        "Incluye la URL pública https://moibaldenegro.github.io/moises-gretings/.",
+        "Indica cómo verla en local (abrir index.html o servir la carpeta) y cómo se publica (push a main y Source: GitHub Actions en Settings -> Pages)."
+      ],
+      "verification": [
+        "Leer README.md y comprobar los cuatro puntos."
+      ]
+    }
+  ]
+}
