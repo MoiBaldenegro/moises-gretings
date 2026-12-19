@@ -30,7 +30,7 @@ implementado, documentado y verificado en producción (ver `docs/backlog.md`).
 ## Stack
 
 - HTML5 + CSS3 estático. JS no es necesario; no se añade.
-- Sin `package.json`, sin `node_modules`, sin bundler, sin CDNs ni recursos externos.
+- El sitio funciona sin instalar paquetes. `package.json` solo define el comando de pruebas.
 - Tests: Node 20+ (`node --test`), sin dependencias externas. Tanto `npm test` como
   `./init.sh` ejecutan la suite completa.
 - GitHub Actions con acciones oficiales de Pages.
@@ -39,12 +39,14 @@ implementado, documentado y verificado en producción (ver `docs/backlog.md`).
 
 ```
 moises-gretings/
+├── package.json
 ├── index.html
 ├── styles.css
 ├── README.md
 ├── init.sh               (corre la suite: node --test tests/)
 ├── feature_list.json     (backlog del arnés)
 ├── tests/
+│   ├── run.mjs           (carga los archivos *.test.mjs en un solo proceso)
 │   ├── index.test.mjs
 │   ├── styles.test.mjs
 │   ├── readme.test.mjs
@@ -106,8 +108,9 @@ No hay build ni servidor de desarrollo obligatorio.
 - **Ver en local**: abrir `index.html` en el navegador, o servir la carpeta con
   `python -m http.server 8000` y visitar `http://localhost:8000/`. (Si se levanta un
   servidor para una prueba, cerrarlo al terminar la prueba.)
-- **Tests**: `./init.sh` (o `node --test tests/` directamente). Requiere Node 20+; en esta
-  máquina está Node 26 y Git Bash en `C:\Program Files\Git\bin\bash.exe`. La suite tiene 27
+- **Tests**. Ejecutar `npm test` desde la raíz con Node 20+ y npm. Usa `tests/run.mjs`
+  para evitar el error `spawn EPERM` en entornos con restricciones. En Bash,
+  `./init.sh` ejecuta `node --test tests/` como en CI. La suite tiene 27
   comprobaciones y no necesita `npm install`. Corre automáticamente en CI en `push` y
   `pull_request` (`.github/workflows/tests.yml`):
   - `tests/index.test.mjs`: `index.html` existe, es HTML5 en español, tiene viewport, saludo

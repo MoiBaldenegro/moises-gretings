@@ -1,8 +1,7 @@
 # Backlog — moises-gretings
 
-Estado (2026-12-18, tras #11): MVP completo, desplegado y verificado; suite en verde
-(27/27 con `./init.sh`); URL pública HTTP 200. `productionReady: true`. No hay pendientes
-en el backlog.
+Estado al 2026-12-18 (#13). MVP completo y publicado. `productionReady: true`.
+Sin errores conocidos ni issues p0 abiertos según la información recibida.
 
 ## Hecho
 
@@ -22,6 +21,11 @@ en el backlog.
 - #11 Planificación: revisión final contra `docs/vision.md`. MVP completo, 27/27 tests en
   verde, README con install/run/test y URL pública HTTP 200 con "Moises" y `styles.css`.
   Producto marcado production-ready; sin issues nuevos.
+
+- #12 Se añadió `npm test` y se documentó en el README.
+- #13 Pasaron las 27 pruebas con `npm test`. El HTML y el CSS públicos respondieron
+  HTTP 200 y coincidieron byte por byte con los archivos locales. La revisión visual
+  de #9 cubre móvil y escritorio. El README explica requisitos, ejecución y pruebas.
 
 ## Pendiente (orden de ejecución)
 
