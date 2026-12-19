@@ -21,9 +21,12 @@ implementado; queda verificar el despliegue público y documentar los tests en e
 4. **Documentación (`README.md`)**: qué es la página, URL pública, cómo verla en local y cómo
    se publica (push a `main`). Pendiente: sección de cómo correr los tests.
 5. **Tests (`tests/` + `init.sh`)**: suite estática sin dependencias que corre con el runner
-   integrado de Node (`node --test`). Verifica `index.html`, `styles.css`, `README.md` y el
-   workflow de Pages. No es parte del sitio publicado, pero se sirve junto a él porque el
-   artefacto de Pages sube la raíz (`path: '.'`).
+   integrado de Node (`node --test`). Verifica `index.html`, `styles.css`, `README.md` y los
+   workflows de Pages y de CI (`.github/workflows/tests.yml`). No es parte del sitio
+   publicado, pero se sirve junto a él porque el artefacto de Pages sube la raíz (`path: '.'`).
+6. **CI (`.github/workflows/tests.yml`)**: corre `node --test tests/` en `push` y
+   `pull_request` con `actions/setup-node@v4` (Node 20), permisos `contents: read` y sin
+   `npm install`.
 
 ## Stack
 
@@ -49,7 +52,8 @@ moises-gretings/
 │   └── workflow.test.mjs
 ├── .github/
 │   └── workflows/
-│       └── pages.yml
+│       ├── pages.yml
+│       └── tests.yml
 ├── docs/
 │   ├── vision.md
 │   ├── architecture.md
@@ -104,15 +108,17 @@ No hay build ni servidor de desarrollo obligatorio.
   `python -m http.server 8000` y visitar `http://localhost:8000/`. (Si se levanta un
   servidor para una prueba, cerrarlo al terminar la prueba.)
 - **Tests**: `./init.sh` (o `node --test tests/` directamente). Requiere Node 20+; en esta
-  máquina está Node 26 y Git Bash en `C:\Program Files\Git\bin\bash.exe`. La suite tiene 22
-  comprobaciones y no necesita `npm install`:
+  máquina está Node 26 y Git Bash en `C:\Program Files\Git\bin\bash.exe`. La suite tiene 27
+  comprobaciones y no necesita `npm install`. Corre automáticamente en CI en `push` y
+  `pull_request` (`.github/workflows/tests.yml`):
   - `tests/index.test.mjs`: `index.html` existe, es HTML5 en español, tiene viewport, saludo
     con "Moises", enlace relativo a `styles.css` y ningún recurso externo.
   - `tests/styles.test.mjs`: `styles.css` enlazado, sin recursos externos, `box-sizing`,
     contenedor centrado con `max-width`, texto base >= 16 px y responsive sin scroll.
   - `tests/readme.test.mjs`: README breve, qué es, URL pública, uso local y publicación.
   - `tests/workflow.test.mjs`: triggers, permisos, concurrency, environment y acciones
-    oficiales de Pages en orden.
+    oficiales de Pages en orden; además valida triggers (`push`/`pull_request`), permisos,
+    `actions/setup-node` con Node 20+ y `node --test tests/` sin `npm install` en `tests.yml`.
 - **Verificación end-to-end (pendiente)**: tras push a `main`, comprobar que el workflow de
   Actions termina en verde y que `https://moibaldenegro.github.io/moises-gretings/` responde
   HTTP 200 y muestra el saludo en escritorio (~1280 px) y móvil (~375 px).

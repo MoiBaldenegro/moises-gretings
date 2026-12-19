@@ -1,10 +1,7 @@
 # Backlog — moises-gretings
 
-Estado (2026-12-18, revisión #7): MVP implementado y suite en verde (22/22 con `./init.sh`).
-No quedan bugs conocidos ni tareas p0 de código. Pendientes: documentar los tests en el
-README, verificar el despliegue público y (opcional) correr los tests en CI. El producto
-**no** se marca `productionReady` todavía porque el README no explica cómo probar y el
-despliegue en vivo no está verificado.
+Estado (2026-12-18, tras #10): MVP implementado, desplegado y verificado; suite en verde
+(27/27 con `./init.sh`). No hay pendientes en el backlog.
 
 ## Hecho
 
@@ -15,39 +12,16 @@ despliegue en vivo no está verificado.
 - #5 F3: `.github/workflows/pages.yml` de despliegue a Pages (6 tests).
 - #6 F4: `README.md` con qué es, URL pública, uso local y publicación (5 tests).
 - #7 Planificación: revisión del producto contra `docs/vision.md` y backlog actualizado.
+- #8 F5: README documenta `./init.sh`, `node --test tests/`, Node 20+ y que no hace falta
+  `npm install` (6 tests de README).
+- #9 F6: verificación end-to-end de la URL pública (HTTP 200, "Moises", responsive).
+- #10 F7: `.github/workflows/tests.yml` en push/pull_request con `actions/setup-node@v4`
+  (Node 20), `permissions: contents: read` y `node --test tests/` sin `npm install`;
+  4 tests estáticos nuevos.
 
 ## Pendiente (orden de ejecución)
 
-1. **F5 — README: documentar cómo correr los tests** — docs, p1, constructor.
-   - Añadir una sección breve "Tests" al `README.md` que explique `./init.sh`
-     (equivale a `node --test tests/`), el requisito de Node 20+ y que no hace falta
-     `npm install`.
-   - Mantener el README breve (<= 60 líneas, límite que ya valida `tests/readme.test.mjs`).
-   - Verificación: el README menciona `./init.sh` y `node --test`; `./init.sh` sigue en
-     verde; los 5 tests de `tests/readme.test.mjs` pasan.
-   - Motivo: el checklist production-ready exige que el README explique instalar, correr y
-     probar; hoy solo explica correr.
-
-2. **F6 — Verificar el despliegue público end-to-end** — chore, p1, constructor.
-   - Hacer `GET https://moibaldenegro.github.io/moises-gretings/` y comprobar HTTP 200 y que
-     el cuerpo incluye "Moises" (y referencia a `styles.css`).
-   - Revisar responsive con Chrome headless (CDP) a 375x812 y 1280x800: sin scroll horizontal
-     (`scrollWidth <= innerWidth`) y sin recursos externos.
-   - Dejar constancia del resultado en `.factory/handoff.md` (y, si aplica, corregir lo que
-     falle).
-   - Verificación: 200 + "Moises" en el HTML servido + `scrollWidth <= innerWidth` en ambos
-     viewports.
-   - Si el sitio devuelve 404/503 porque Pages no está configurado, terminar `needs-human`
-     indicando exactamente Settings → Pages → Build and deployment → Source: GitHub Actions
-     (no hay forma de hacerlo desde el código ni con `gh`).
-
-3. **F7 — Correr los tests en CI** — chore, p2, constructor.
-   - Añadir `.github/workflows/tests.yml` que se dispare en `push` y `pull_request` y ejecute
-     `node --test tests/` con Node 20+ (sin `npm install`).
-   - Permisos mínimos (`contents: read`), sin tocar el workflow de Pages.
-   - Verificación: YAML válido; test estático nuevo en `tests/workflow.test.mjs` (o archivo
-     aparte) que compruebe triggers, `runs-on`, setup de Node y el comando `node --test`.
-   - Motivo: hoy los tests solo corren si alguien los lanza a mano.
+Nada pendiente en el backlog.
 
 ## Publicación (requisito humano, ya documentado)
 

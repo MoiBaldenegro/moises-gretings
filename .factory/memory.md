@@ -58,3 +58,9 @@ Agrega entradas cortas y fechadas; no borres las de otros salvo que ya no sean c
 - 2026-12-18 — Nota técnica: Chrome headless en Windows puede dejar procesos "zombie" visibles
   en WMI tras `Browser.close`; verificar con `Get-Process chrome` (no solo `Get-CimInstance`)
   y matar el árbol con `taskkill /F /T /PID` antes de cerrar la corrida.
+- 2026-12-18 — F7 implementada (#10): `.github/workflows/tests.yml` con triggers `push` y
+  `pull_request`, `permissions: contents: read`, job `test` en `ubuntu-latest` con
+  `actions/checkout@v4`, `actions/setup-node@v4` (`node-version: 20`) y `node --test tests/`
+  sin `npm install`. `pages.yml` intacto. 4 tests estáticos nuevos al final de
+  `tests/workflow.test.mjs`; suite total 27 en verde y YAML validado con PyYAML.
+  `feature_list.json` marca F7 como `done`; backlog sin pendientes.

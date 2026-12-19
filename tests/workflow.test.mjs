@@ -112,3 +112,52 @@ test("usa las acciones oficiales de Pages con path '.' y en el orden correcto", 
   const deploy = list.find((step) => step.text.includes("actions/deploy-pages@v4"));
   assert.match(deploy.text, /^\s+id:\s*deployment\s*$/m, "el step deploy debe tener id: deployment");
 });
+
+const testsWorkflowPath = resolve(root, ".github", "workflows", "tests.yml");
+const testsYml = existsSync(testsWorkflowPath) ? readFileSync(testsWorkflowPath, "utf8") : "";
+const testsLines = testsYml.split(/\r?\n/);
+
+const testsBlock = (key) => {
+  const start = testsLines.findIndex((line) => new RegExp(`^${key}:\\s*$`).test(line));
+  if (start === -1) return "";
+  const collected = [];
+  for (let i = start + 1; i < testsLines.length; i += 1) {
+    if (/^\S/.test(testsLines[i]) && testsLines[i].trim() !== "") break;
+    collected.push(testsLines[i]);
+  }
+  return collected.join("\n");
+};
+
+test("existe .github/workflows/tests.yml con YAML básico válido", () => {
+  assert.ok(existsSync(testsWorkflowPath), "falta .github/workflows/tests.yml");
+  assert.ok(testsYml.trim().length > 0, "tests.yml está vacío");
+  assert.ok(!/\t/.test(testsYml), "YAML no debe usar tabulaciones");
+  assert.match(testsYml, /^name:\s*\S+/m, "falta la clave name");
+  const rootKeys = testsLines
+    .filter((line) => /^[A-Za-z0-9_-]+:/.test(line))
+    .map((line) => line.split(":")[0]);
+  assert.equal(new Set(rootKeys).size, rootKeys.length, "hay claves duplicadas en la raíz");
+});
+
+test("tests.yml se dispara en push y en pull_request", () => {
+  const on = testsBlock("on");
+  assert.match(on, /^\s+push:\s*$/m, "falta el trigger push");
+  assert.match(on, /^\s+pull_request:\s*$/m, "falta el trigger pull_request");
+});
+
+test("tests.yml declara permissions: contents: read", () => {
+  const permissions = testsBlock("permissions");
+  assert.match(permissions, /^\s+contents:\s*read\s*$/m, "falta contents: read");
+});
+
+test("tests.yml usa actions/setup-node con Node 20+ y corre node --test tests/ sin npm install", () => {
+  const jobs = testsBlock("jobs");
+  assert.match(jobs, /^\s+runs-on:\s*ubuntu-latest\s*$/m, "el job debe correr en ubuntu-latest");
+  assert.match(jobs, /^\s+uses:\s*actions\/setup-node@v\d+\s*$/m, "falta actions/setup-node");
+  const version = jobs.match(/^\s+node-version:\s*["']?([^"'\s#]+)["']?/m);
+  assert.ok(version, "falta node-version en el setup de Node");
+  const major = Number(String(version[1]).replace(/^v/, "").split(".")[0]);
+  assert.ok(Number.isFinite(major) && major >= 20, `node-version debe ser 20+, fue ${version[1]}`);
+  assert.match(jobs, /^\s+run:\s*["']?node --test tests\/["']?\s*$/m, "debe ejecutar node --test tests/");
+  assert.doesNotMatch(testsYml, /\bnpm\s+(install|ci)\b/, "no debe ejecutar npm install");
+});

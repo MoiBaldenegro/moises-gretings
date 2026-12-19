@@ -122,7 +122,7 @@
       "description": "Añadir .github/workflows/tests.yml que ejecute node --test tests/ en push y pull_request con Node 20+, permisos contents: read, sin npm install y sin tocar el workflow de Pages.",
       "type": "chore",
       "priority": "p2",
-      "status": "pending",
+      "status": "done",
       "depends_on": [],
       "acceptance_criteria": [
         "Existe .github/workflows/tests.yml con YAML válido.",
