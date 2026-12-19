@@ -6,7 +6,7 @@
       "description": "Crear index.html en la raíz con HTML5 semántico, viewport, título y saludo legible que incluya 'Moises'.",
       "type": "feature",
       "priority": "p0",
-      "status": "pending",
+      "status": "done",
       "depends_on": [],
       "acceptance_criteria": [
         "Existe index.html en la raíz del repositorio.",

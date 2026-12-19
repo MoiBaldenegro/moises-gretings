@@ -14,3 +14,7 @@ Agrega entradas cortas y fechadas; no borres las de otros salvo que ya no sean c
   F1 index.html, F2 styles.css, F3 pages.yml, F4 README.md (todas p0, constructor).
 - 2026-12-18 — Requisito humano único fuera del código: activar Settings → Pages → Source:
   GitHub Actions antes del primer despliegue.
+- 2026-12-18 — F1 implementada (#3): `index.html` raíz con `<h1>Hola, Moises</h1>` y
+  `<link rel="stylesheet" href="./styles.css">`. Suite de tests propia sin dependencias:
+  `./init.sh` → `node --test tests/` (archivo `tests/index.test.mjs`). Node 26 y Python 3.11
+  disponibles en la máquina; Git Bash en `C:\Program Files\Git\bin\bash.exe`.
