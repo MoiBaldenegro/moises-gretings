@@ -37,3 +37,11 @@ Agrega entradas cortas y fechadas; no borres las de otros salvo que ya no sean c
   pública, uso local (abrir `index.html` o `python -m http.server 8000`) y publicación
   (push a `main` + Source: GitHub Actions). Tests estáticos en `tests/readme.test.mjs`
   (5 pruebas). Suite total: 22 en verde con `./init.sh`.
+- 2026-12-18 — Planificación (#7): revisión contra `docs/vision.md`. MVP implementado y 22/22
+  tests verdes; `productionReady: false` porque el README no explica cómo probar y el
+  despliegue público no está verificado. Backlog: F5 README/tests (docs, p1), F6 verificación
+  end-to-end de la URL pública (chore, p1), F7 tests en CI (chore, p2). El artefacto de Pages
+  publica la raíz completa (docs/tests/init.sh/feature_list.json); aceptado, no es bug.
+- 2026-12-18 — El README tiene un límite duro de 60 líneas (`tests/readme.test.mjs`); al
+  añadir la sección de tests hay que respetarlo. `node --test tests/` no requiere
+  `npm install`.

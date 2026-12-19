@@ -77,6 +77,63 @@
       "verification": [
         "Leer README.md y comprobar los cuatro puntos."
       ]
+    },
+    {
+      "id": "F5",
+      "title": "README: documentar cómo correr los tests",
+      "description": "Añadir al README una sección breve que explique ./init.sh (equivale a node --test tests/), el requisito de Node 20+ y que no hace falta npm install, sin superar las 60 líneas.",
+      "type": "docs",
+      "priority": "p1",
+      "status": "pending",
+      "depends_on": ["F4"],
+      "acceptance_criteria": [
+        "README.md menciona ./init.sh y node --test tests/.",
+        "Indica el requisito de Node 20+ y que no se necesita npm install.",
+        "README.md sigue teniendo 60 líneas o menos.",
+        "Los 5 tests de tests/readme.test.mjs pasan y ./init.sh sigue en verde."
+      ],
+      "verification": [
+        "Leer la sección de tests del README y comprobar los puntos.",
+        "Ejecutar ./init.sh y comprobar 22+ pruebas en verde."
+      ]
+    },
+    {
+      "id": "F6",
+      "title": "Verificar el despliegue público end-to-end",
+      "description": "Comprobar que https://moibaldenegro.github.io/moises-gretings/ responde HTTP 200, muestra 'Moises' y es responsive a 375x812 y 1280x800; dejar constancia en el handoff. Si Pages no está configurado, terminar needs-human indicando Source: GitHub Actions.",
+      "type": "chore",
+      "priority": "p1",
+      "status": "pending",
+      "depends_on": ["F3"],
+      "acceptance_criteria": [
+        "GET a https://moibaldenegro.github.io/moises-gretings/ devuelve HTTP 200.",
+        "El HTML servido contiene 'Moises' y referencia a styles.css.",
+        "Con Chrome headless a 375x812 y 1280x800: document.documentElement.scrollWidth <= window.innerWidth.",
+        "El resultado (éxito o needs-human con el ajuste exacto de Pages) queda en .factory/handoff.md."
+      ],
+      "verification": [
+        "Ejecutar la comprobación HTTP y la de Chrome headless en un script temporal que cierre el navegador en finally.",
+        "Revisar .factory/handoff.md con el resultado."
+      ]
+    },
+    {
+      "id": "F7",
+      "title": "Correr los tests en CI",
+      "description": "Añadir .github/workflows/tests.yml que ejecute node --test tests/ en push y pull_request con Node 20+, permisos contents: read, sin npm install y sin tocar el workflow de Pages.",
+      "type": "chore",
+      "priority": "p2",
+      "status": "pending",
+      "depends_on": [],
+      "acceptance_criteria": [
+        "Existe .github/workflows/tests.yml con YAML válido.",
+        "Se dispara en push y pull_request.",
+        "Usa actions/setup-node con Node 20+ y ejecuta node --test tests/ sin npm install.",
+        "Declara permissions: contents: read y no modifica pages.yml.",
+        "Hay un test estático que valida triggers, setup de Node y el comando de tests."
+      ],
+      "verification": [
+        "Revisar el YAML y correr ./init.sh (incluye el test estático nuevo)."
+      ]
     }
   ]
 }

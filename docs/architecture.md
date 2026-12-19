@@ -4,7 +4,9 @@
 
 Sitio estático de una sola página que muestra un saludo a Moises y se publica en GitHub Pages
 como sitio de proyecto (`https://moibaldenegro.github.io/moises-gretings/`). Sin build, sin
-framework y sin dependencias de runtime. Cumple el alcance del MVP de `docs/vision.md`.
+framework y sin dependencias de runtime. El alcance del MVP de `docs/vision.md` está
+implementado; queda verificar el despliegue público y documentar los tests en el README
+(ver `docs/backlog.md`).
 
 ## Componentes
 
@@ -17,12 +19,18 @@ framework y sin dependencias de runtime. Cumple el alcance del MVP de `docs/visi
 3. **Despliegue (`.github/workflows/pages.yml`)**: workflow de GitHub Actions que publica el
    contenido estático de la raíz como artefacto de Pages.
 4. **Documentación (`README.md`)**: qué es la página, URL pública, cómo verla en local y cómo
-   se publica (push a `main`).
+   se publica (push a `main`). Pendiente: sección de cómo correr los tests.
+5. **Tests (`tests/` + `init.sh`)**: suite estática sin dependencias que corre con el runner
+   integrado de Node (`node --test`). Verifica `index.html`, `styles.css`, `README.md` y el
+   workflow de Pages. No es parte del sitio publicado, pero se sirve junto a él porque el
+   artefacto de Pages sube la raíz (`path: '.'`).
 
 ## Stack
 
 - HTML5 + CSS3 estático. JS no es necesario; no se añade.
 - Sin `package.json`, sin `node_modules`, sin bundler, sin CDNs ni recursos externos.
+- Tests: Node 20+ (`node --test`), sin dependencias externas. `init.sh` es el único punto de
+  entrada.
 - GitHub Actions con acciones oficiales de Pages.
 
 ## Estructura de archivos
@@ -32,6 +40,13 @@ moises-gretings/
 ├── index.html
 ├── styles.css
 ├── README.md
+├── init.sh               (corre la suite: node --test tests/)
+├── feature_list.json     (backlog del arnés)
+├── tests/
+│   ├── index.test.mjs
+│   ├── styles.test.mjs
+│   ├── readme.test.mjs
+│   └── workflow.test.mjs
 ├── .github/
 │   └── workflows/
 │       └── pages.yml
@@ -88,15 +103,19 @@ No hay build ni servidor de desarrollo obligatorio.
 - **Ver en local**: abrir `index.html` en el navegador, o servir la carpeta con
   `python -m http.server 8000` y visitar `http://localhost:8000/`. (Si se levanta un
   servidor para una prueba, cerrarlo al terminar la prueba.)
-- **Verificación estática** (sin dependencias):
-  - `index.html` existe y contiene "Moises" y `<meta name="viewport"`.
-  - `styles.css` existe y `index.html` lo enlaza con ruta relativa (no empieza por `/`).
-  - `.github/workflows/pages.yml` existe y contiene los triggers, permisos y las tres
-    acciones oficiales de Pages.
-  - `README.md` existe y menciona la URL pública y cómo se publica.
-- **Verificación end-to-end (humana/tercero)**: tras push a `main`, comprobar que el workflow
-  de Actions termina en verde y que `https://moibaldenegro.github.io/moises-gretings/`
-  responde HTTP 200 y muestra el saludo en escritorio (~1280 px) y móvil (~375 px).
+- **Tests**: `./init.sh` (o `node --test tests/` directamente). Requiere Node 20+; en esta
+  máquina está Node 26 y Git Bash en `C:\Program Files\Git\bin\bash.exe`. La suite tiene 22
+  comprobaciones y no necesita `npm install`:
+  - `tests/index.test.mjs`: `index.html` existe, es HTML5 en español, tiene viewport, saludo
+    con "Moises", enlace relativo a `styles.css` y ningún recurso externo.
+  - `tests/styles.test.mjs`: `styles.css` enlazado, sin recursos externos, `box-sizing`,
+    contenedor centrado con `max-width`, texto base >= 16 px y responsive sin scroll.
+  - `tests/readme.test.mjs`: README breve, qué es, URL pública, uso local y publicación.
+  - `tests/workflow.test.mjs`: triggers, permisos, concurrency, environment y acciones
+    oficiales de Pages en orden.
+- **Verificación end-to-end (pendiente)**: tras push a `main`, comprobar que el workflow de
+  Actions termina en verde y que `https://moibaldenegro.github.io/moises-gretings/` responde
+  HTTP 200 y muestra el saludo en escritorio (~1280 px) y móvil (~375 px).
 
 ## Decisiones
 

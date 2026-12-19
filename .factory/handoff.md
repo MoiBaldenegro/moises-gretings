@@ -2,19 +2,19 @@
 
 Estado en que quedó la última corrida y qué sigue. Cada corrida lo reescribe al terminar.
 
-- Estado: F1, F2, F3 y F4 hechas (issues #3, #4, #5 y #6). `index.html`, `styles.css`,
-  `README.md` y `.github/workflows/pages.yml` completos. `feature_list.json` marca las cuatro
-  features como `done`.
-- README.md: explica qué es la página, URL pública
-  https://moibaldenegro.github.io/moises-gretings/, cómo verla en local (abrir `index.html` o
-  `python -m http.server 8000`) y cómo se publica (push a `main` + Settings → Pages →
-  Build and deployment → Source: GitHub Actions).
-- Tests: `./init.sh` corre `node --test tests/` con 22 comprobaciones (5 index + 5 readme +
-  6 styles + 6 workflow). En verde.
-- Verificación real pendiente: tras el push a `main`, comprobar que el workflow de Actions
-  termina en verde y que https://moibaldenegro.github.io/moises-gretings/ responde HTTP 200.
-  Requiere que un humano haya configurado Settings → Pages → Source: GitHub Actions.
-- Siguiente paso: no hay features pendientes en `feature_list.json`; queda la verificación
-  real del despliegue por un humano.
-- Nota para publicación: sin Source: GitHub Actions el job `deploy-pages` falla; es el único
-  requisito humano fuera del código.
+- Estado (2026-12-18, issue #7, rol planificador): MVP implementado (F1–F4, issues #3–#6).
+  `./init.sh` en verde con 22/22 pruebas. No hay bugs conocidos ni tareas p0 de código.
+- Documentación actualizada: `docs/architecture.md` refleja los tests (`tests/` + `init.sh`,
+  Node 20+, 22 pruebas) y el estado real; `docs/backlog.md` reescrito con hecho y pendiente;
+  `feature_list.json` con F5, F6 y F7 en `pending`.
+- `productionReady: false` por dos motivos: el README no explica cómo probar (solo cómo
+  correr) y el despliegue público nunca se verificó.
+- Siguiente paso concreto: implementar F5 (sección "Tests" en README con `./init.sh` y
+  `node --test tests/`, sin pasar de 60 líneas) y después F6 (GET a la URL pública → 200 +
+  "Moises" + responsive a 375/1280 con Chrome headless, dejando constancia aquí).
+- F6 puede terminar `needs-human` si Pages no está configurado: el único ajuste humano es
+  Settings → Pages → Build and deployment → Source: GitHub Actions.
+- F7 (CI de tests, p2) es opcional: `.github/workflows/tests.yml` con `node --test tests/`.
+- Nota: el artefacto de Pages sube la raíz (`path: '.'`) y publica también `docs/`, `tests/`,
+  `init.sh` y `feature_list.json`; no rompe el sitio ni expone secretos. Limpiarlo no es
+  necesario para el MVP.
