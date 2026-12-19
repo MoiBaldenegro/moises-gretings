@@ -17,6 +17,8 @@ Página estática mínima que muestra un saludo a Moises (`index.html` y `styles
 
 ## Tests
 
+Ejecuta `npm test` desde la raíz del proyecto para correr toda la suite.
+
 Requiere **Node 20 o superior**. No hace falta `npm install`: los tests solo usan módulos incluidos en Node.
 
 ```bash

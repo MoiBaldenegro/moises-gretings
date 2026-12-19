@@ -65,3 +65,4 @@ Agrega entradas cortas y fechadas; no borres las de otros salvo que ya no sean c
   `tests/workflow.test.mjs`; suite total 27 en verde y YAML validado con PyYAML.
   `feature_list.json` marca F7 como `done`; backlog sin pendientes.
 - 2026-12-18 — Planificación (#11): revisión final contra docs/vision.md. MVP completo, 27/27 tests verdes, URL pública HTTP 200 con 'Moises' y styles.css. Producto marcado productionReady: true; backlog vacío y sin issues nuevos. docs/architecture.md y docs/backlog.md actualizados.
+- 2026-12-18 (#12). npm test usa tests/run.mjs para cargar tests/*.test.mjs en un proceso compatible con Node 20+. El aislamiento predeterminado produjo spawn EPERM en esta sesión.

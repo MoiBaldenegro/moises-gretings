@@ -31,8 +31,8 @@ implementado, documentado y verificado en producción (ver `docs/backlog.md`).
 
 - HTML5 + CSS3 estático. JS no es necesario; no se añade.
 - Sin `package.json`, sin `node_modules`, sin bundler, sin CDNs ni recursos externos.
-- Tests: Node 20+ (`node --test`), sin dependencias externas. `init.sh` es el único punto de
-  entrada.
+- Tests: Node 20+ (`node --test`), sin dependencias externas. Tanto `npm test` como
+  `./init.sh` ejecutan la suite completa.
 - GitHub Actions con acciones oficiales de Pages.
 
 ## Estructura de archivos
