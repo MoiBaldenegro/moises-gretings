@@ -1,7 +1,8 @@
 # Backlog — moises-gretings
 
-Estado (2026-12-18, tras #10): MVP implementado, desplegado y verificado; suite en verde
-(27/27 con `./init.sh`). No hay pendientes en el backlog.
+Estado (2026-12-18, tras #11): MVP completo, desplegado y verificado; suite en verde
+(27/27 con `./init.sh`); URL pública HTTP 200. `productionReady: true`. No hay pendientes
+en el backlog.
 
 ## Hecho
 
@@ -18,6 +19,9 @@ Estado (2026-12-18, tras #10): MVP implementado, desplegado y verificado; suite 
 - #10 F7: `.github/workflows/tests.yml` en push/pull_request con `actions/setup-node@v4`
   (Node 20), `permissions: contents: read` y `node --test tests/` sin `npm install`;
   4 tests estáticos nuevos.
+- #11 Planificación: revisión final contra `docs/vision.md`. MVP completo, 27/27 tests en
+  verde, README con install/run/test y URL pública HTTP 200 con "Moises" y `styles.css`.
+  Producto marcado production-ready; sin issues nuevos.
 
 ## Pendiente (orden de ejecución)
 

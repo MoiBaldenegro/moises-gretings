@@ -2,16 +2,14 @@
 
 Estado en que quedó la última corrida y qué sigue. Cada corrida lo reescribe al terminar.
 
-- Estado (2026-12-18, issue #10, rol constructor): F7 implementada y `done`.
-  - Nuevo `.github/workflows/tests.yml`: `push` + `pull_request`, `permissions: contents: read`,
-    job `test` en `ubuntu-latest` con `actions/checkout@v4`, `actions/setup-node@v4`
-    (`node-version: 20`) y `node --test tests/` sin `npm install`.
-  - `.github/workflows/pages.yml` sin cambios.
-  - 4 tests estáticos nuevos al final de `tests/workflow.test.mjs` que validan YAML básico,
-    triggers, permisos, `actions/setup-node` con Node 20+ y el comando de tests sin npm.
-- Suite `./init.sh` en verde: 27/27 pruebas. YAML del workflow validado con PyYAML.
-- `feature_list.json` marca F7 como `done`; `docs/backlog.md` y `docs/architecture.md`
-  actualizados. No quedan pendientes en el backlog.
-- Siguiente paso concreto: ninguno obligatorio; tras el push de la fábrica, comprobar que el
-  workflow "Tests" aparece en verde en GitHub Actions (la verificación real en CI solo ocurre
-  después del push).
+- Estado (2026-12-18, issue #11, rol planner): revisión final del producto contra
+  `docs/vision.md`.
+  - MVP completo: `index.html` con saludo a Moises, `styles.css` responsive, workflow de
+    Pages, README con qué es / URL / uso local / publicación / tests, CI de tests.
+  - Suite `./init.sh` en verde: 27/27 pruebas.
+  - Verificado en vivo: `GET https://moibaldenegro.github.io/moises-gretings/` → HTTP 200,
+    contiene "Moises" y referencia a `styles.css`.
+  - `docs/architecture.md` y `docs/backlog.md` actualizados (sin pendientes). Sin issues
+    nuevos: `productionReady: true`.
+- Siguiente paso concreto: ninguno obligatorio. El producto está listo para producción; si
+  en el futuro se añade contenido o cambia el alcance, abrir nueva planificación.

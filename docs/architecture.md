@@ -5,8 +5,7 @@
 Sitio estático de una sola página que muestra un saludo a Moises y se publica en GitHub Pages
 como sitio de proyecto (`https://moibaldenegro.github.io/moises-gretings/`). Sin build, sin
 framework y sin dependencias de runtime. El alcance del MVP de `docs/vision.md` está
-implementado; queda verificar el despliegue público y documentar los tests en el README
-(ver `docs/backlog.md`).
+implementado, documentado y verificado en producción (ver `docs/backlog.md`).
 
 ## Componentes
 
@@ -19,7 +18,7 @@ implementado; queda verificar el despliegue público y documentar los tests en e
 3. **Despliegue (`.github/workflows/pages.yml`)**: workflow de GitHub Actions que publica el
    contenido estático de la raíz como artefacto de Pages.
 4. **Documentación (`README.md`)**: qué es la página, URL pública, cómo verla en local y cómo
-   se publica (push a `main`). Pendiente: sección de cómo correr los tests.
+   se publica (push a `main`) y cómo correr los tests (`./init.sh` → `node --test tests/`).
 5. **Tests (`tests/` + `init.sh`)**: suite estática sin dependencias que corre con el runner
    integrado de Node (`node --test`). Verifica `index.html`, `styles.css`, `README.md` y los
    workflows de Pages y de CI (`.github/workflows/tests.yml`). No es parte del sitio
@@ -119,9 +118,9 @@ No hay build ni servidor de desarrollo obligatorio.
   - `tests/workflow.test.mjs`: triggers, permisos, concurrency, environment y acciones
     oficiales de Pages en orden; además valida triggers (`push`/`pull_request`), permisos,
     `actions/setup-node` con Node 20+ y `node --test tests/` sin `npm install` en `tests.yml`.
-- **Verificación end-to-end (pendiente)**: tras push a `main`, comprobar que el workflow de
-  Actions termina en verde y que `https://moibaldenegro.github.io/moises-gretings/` responde
-  HTTP 200 y muestra el saludo en escritorio (~1280 px) y móvil (~375 px).
+- **Verificación end-to-end (hecha)**: el workflow de Pages termina en verde y
+  `https://moibaldenegro.github.io/moises-gretings/` responde HTTP 200 con el saludo
+  "Moises" y `styles.css`, sin scroll horizontal a 375x812 ni 1280x800 (re-verificado en #11).
 
 ## Decisiones
 
