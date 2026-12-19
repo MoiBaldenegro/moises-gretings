@@ -33,3 +33,7 @@ Agrega entradas cortas y fechadas; no borres las de otros salvo que ya no sean c
   Tests estáticos en `tests/workflow.test.mjs` (6 pruebas). YAML validado con PyYAML.
   Suite total: 17 pruebas en verde con `./init.sh`. La verificación real (workflow verde y
   URL 200) solo ocurre tras el push de la fábrica y con Pages configurado en GitHub Actions.
+- 2026-12-18 — F4 implementada (#6): `README.md` breve en español con qué es la página, URL
+  pública, uso local (abrir `index.html` o `python -m http.server 8000`) y publicación
+  (push a `main` + Source: GitHub Actions). Tests estáticos en `tests/readme.test.mjs`
+  (5 pruebas). Suite total: 22 en verde con `./init.sh`.
