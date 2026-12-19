@@ -2,3 +2,11 @@
 
 Decisiones, convenciones y aprendizajes que cualquier agente futuro debe conocer.
 Agrega entradas cortas y fechadas; no borres las de otros salvo que ya no sean ciertas.
+
+- 2026-12-18 — Producto: página estática mínima que muestra un saludo a Moises y se publica
+  en GitHub Pages. Definición completa en `docs/vision.md`.
+- 2026-12-18 — Stack decidido: HTML/CSS estático sin build ni dependencias; despliegue con
+  GitHub Actions (`configure-pages`, `upload-pages-artifact`, `deploy-pages`) al hacer push
+  a `main`.
+- 2026-12-18 — Es un sitio de *proyecto*: URL base `https://moibaldenegro.github.io/moises-gretings/`.
+  Usar rutas relativas para assets para no romper el subdirectorio.
