@@ -38,3 +38,11 @@ test("indica cómo se publica", () => {
   assert.match(readme, /push a `?main`?/i);
   assert.match(readme, /Settings\s*→\s*Pages\s*→\s*.*Source:\s*GitHub Actions/im);
 });
+
+test("indica cómo correr los tests", () => {
+  assert.match(readme, /##\s*Tests/i);
+  assert.match(readme, /\.\/init\.sh/);
+  assert.match(readme, /node --test tests\//);
+  assert.match(readme, /Node 20\+?/i);
+  assert.match(readme, /no hace falta `?npm install`?/i);
+});

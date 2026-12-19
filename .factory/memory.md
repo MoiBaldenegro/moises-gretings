@@ -45,3 +45,7 @@ Agrega entradas cortas y fechadas; no borres las de otros salvo que ya no sean c
 - 2026-12-18 — El README tiene un límite duro de 60 líneas (`tests/readme.test.mjs`); al
   añadir la sección de tests hay que respetarlo. `node --test tests/` no requiere
   `npm install`.
+- 2026-12-18 — F5 implementada (#8): sección "Tests" en `README.md` (32 líneas en total) que
+  documenta `./init.sh` ≡ `node --test tests/`, Node 20+ y que no hace falta `npm install`.
+  Se añadió una 6.ª prueba a `tests/readme.test.mjs` que la valida. Suite total: 23 en verde.
+  `feature_list.json` marca F5 como `done`. Quedan F6 (verificar URL pública) y F7 (tests en CI).

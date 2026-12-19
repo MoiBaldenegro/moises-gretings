@@ -15,6 +15,16 @@ Página estática mínima que muestra un saludo a Moises (`index.html` y `styles
 
   y visita http://localhost:8000/.
 
+## Tests
+
+Requiere **Node 20 o superior**. No hace falta `npm install`: los tests solo usan módulos incluidos en Node.
+
+```bash
+./init.sh
+```
+
+Equivale a `node --test tests/` y comprueba `index.html`, `styles.css`, el workflow de Pages y este README.
+
 ## Publicación
 
 Cada push a `main` ejecuta `.github/workflows/pages.yml` y publica la raíz del repositorio en GitHub Pages (también se puede lanzar a mano con `workflow_dispatch`).

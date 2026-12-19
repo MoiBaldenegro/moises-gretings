@@ -84,7 +84,7 @@
       "description": "Añadir al README una sección breve que explique ./init.sh (equivale a node --test tests/), el requisito de Node 20+ y que no hace falta npm install, sin superar las 60 líneas.",
       "type": "docs",
       "priority": "p1",
-      "status": "pending",
+      "status": "done",
       "depends_on": ["F4"],
       "acceptance_criteria": [
         "README.md menciona ./init.sh y node --test tests/.",
